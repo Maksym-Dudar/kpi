@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stages 7 &amp; 8: Client Meeting, Follow-Ups &amp; Conversion — AeroDynamics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f2f2f2;
+            color: #111111;
+            padding-top: 52px;
+            line-height: 1.6;
+        }
+        .top-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(17, 17, 17, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .top-nav-brand {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .top-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .top-nav-links a:hover, .top-nav-links a.active {
+            color: #111;
+            background: #fff;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 32px auto 64px;
+            padding: 0 20px;
+        }
+        .stage-panel {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 44px;
+            margin-bottom: 36px;
+        }
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #666;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .panel-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .divider {
+            width: 55px;
+            height: 2px;
+            background: #111;
+            margin-bottom: 24px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+        }
+
+        /* Client Profile Dossier */
+        .client-card {
+            background: #111111;
+            color: #ffffff;
+            padding: 28px;
+            border-radius: 6px;
+        }
+        .client-card h3 {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .client-card .sub {
+            font-size: 0.74rem;
+            letter-spacing: 2px;
+            color: #bbb;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .client-kv {
+            list-style: none;
+            font-size: 0.82rem;
+        }
+        .client-kv li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .client-kv li span {
+            color: #aaa;
+        }
+
+        /* Dialogue Transcript Box */
+        .dialogue-box {
+            border: 1px solid rgba(0,0,0,0.12);
+            border-radius: 6px;
+            background: #fafafa;
+            padding: 24px;
+        }
+        .dialogue-turn {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            font-size: 0.83rem;
+        }
+        .dialogue-turn:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .speaker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .speaker.sales {
+            color: #111;
+        }
+        .speaker.client {
+            color: #0b5394;
+        }
+
+        /* Stage 8 Follow-Up Pipeline Cards */
+        .pipeline-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .pipe-step {
+            padding: 14px 16px;
+            border: 1px solid #111;
+            border-radius: 4px;
+            background: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .pipe-step.won {
+            background: #111;
+            color: #fff;
+        }
+        .pipe-step span {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #666;
+            margin-top: 4px;
+        }
+        .pipe-step.won span {
+            color: #ccc;
+        }
+
+        .email-card {
+            border: 1px solid rgba(0,0,0,0.14);
+            border-radius: 6px;
+            background: #fff;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+        .email-card-head {
+            background: #f5f5f5;
+            padding: 14px 22px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .email-badge {
+            background: #111;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 4px 10px;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+        .email-badge.converted {
+            background: #1b7e3c;
+        }
+        .email-card-body {
+            padding: 22px;
+            font-size: 0.84rem;
+            color: #222;
+        }
+        .email-card-body p {
+            margin-bottom: 10px;
+        }
+        .attachment-pill {
+            display: inline-block;
+            border: 1px solid rgba(0,0,0,0.2);
+            background: #f8f8f8;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-right: 8px;
+            margin-top: 6px;
+            text-decoration: none;
+            color: #111;
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .pipeline-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav-bar">
+        <a href="index.html" class="top-nav-brand">AeroDynamics // Attestation #2</a>
+        <div class="top-nav-links">
+            <a href="index.html">1-2. Website</a>
+            <a href="presentation.html">3. Pitch Deck</a>
+            <a href="card.html">4a. Business Card</a>
+            <a href="poster.html">4b. Roll-Up Poster</a>
+            <a href="conference-travel.html">5-6. Conference &amp; Travel</a>
+            <a href="client-crm.html" class="active">7-8. Client &amp; Follow-Ups</a>
+            <a href="proposal-architecture.html">9. Proposal &amp; Arch</a>
+            <a href="tasks.html">10. Tasks Board</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- STAGE 7: CLIENT MEETING & DISCOVERY DISCUSSION AT XPONENTIAL 2027 -->
+        <section class="stage-panel">
+            <span class="eyebrow">Stage 07 // Live Client Meeting &amp; Technical Discovery at Booth #B4-22</span>
+            <h1 class="panel-title">Client Discovery: NordVind Offshore Systems GmbH</h1>
+            <div class="divider"></div>
+
+            <div class="grid-2">
+                <!-- Client Dossier -->
+                <div class="client-card">
+                    <span style="font-size:0.64rem; letter-spacing:2.5px; text-transform:uppercase; color:#aaa;">CRM Account #CRM-2027-NV09</span>
+                    <h3>NordVind Offshore Systems</h3>
+                    <div class="sub">Hamburg, Germany • North Sea Wind O&amp;M</div>
+
+                    <ul class="client-kv">
+                        <li><span>Decision Maker</span><strong>Dr. Henrik Lindqvist</strong></li>
+                        <li><span>Title</span><strong>VP of Autonomous Fleet Ops</strong></li>
+                        <li><span>Email</span><strong>h.lindqvist@nordvind-offshore.de</strong></li>
+                        <li><span>Managed Assets</span><strong>420 Offshore Wind Turbines (15MW)</strong></li>
+                        <li><span>Current UAV Fleet</span><strong>24x Heavy Quadcopters (PX4 / DJI)</strong></li>
+                        <li><span>Key Pain Point #1</span><strong>Compass/GPS failure near steel towers</strong></li>
+                        <li><span>Key Pain Point #2</span><strong>6 hrs/wind park with 1-pilot-per-drone</strong></li>
+                        <li><span>Target Budget</span><strong>$140,000 – $160,000 (Phase 1 Pilot)</strong></li>
+                    </ul>
+
+                    <div style="margin-top:20px; padding:14px; background:rgba(255,255,255,0.07); border-radius:4px; font-size:0.77rem; color:#ddd;">
+                        <strong>Meeting Context:</strong><br>
+                        March 16, 2027, 11:30 CET at XPONENTIAL Europe (Hall 4, Booth #B4-22). Handed over Maksym Dudarchuk's business card, demonstrated the Roll-Up architecture diagram and live 90Hz VIO telemetry rig.
+                    </div>
+                </div>
+
+                <!-- Live Meeting Discussion Transcript -->
+                <div class="dialogue-box">
+                    <h3 style="font-size:0.92rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px;">Recorded Discovery Discussion &amp; Objections Handling</h3>
+
+                    <div class="dialogue-turn">
+                        <span class="speaker sales">Maksym Dudarchuk (Head of Sales, AeroDynamics):</span>
+                        “Welcome to Booth B4-22, Dr. Lindqvist! Here is my card. You mentioned on the XPONENTIAL matchmaking app that NordVind operates 420 offshore turbines in the German Bight. Where are your drone inspection crews losing the most vessel time today?”
+                    </div>
+
+                    <div class="dialogue-turn">
+                        <span class="speaker client">Dr. Henrik Lindqvist (VP of Autonomous Fleet Ops, NordVind):</span>
+                        “Two things are killing our unit economics, Maksym. First, when our drones fly within 3 meters of a 15-megawatt steel nacelle, electromagnetic interference scrambles the magnetometer and multipath reflections corrupt RTK-GPS. Last quarter we lost three €28,000 airframes into the sea. Second, our offshore service vessel costs €18,000 a day, yet regulations and software force one human pilot to inspect one turbine blade at a time.”
+                    </div>
+
+                    <div class="dialogue-turn">
+                        <span class="speaker sales">Maksym Dudarchuk (Head of Sales, AeroDynamics):</span>
+                        “That’s the exact scenario AeroNav VIO and SwarmLink were built for. Look at our live Jetson Orin NX telemetry here: we fuse 90Hz stereo vision with 3D LiDAR odometry and completely disable the magnetometer near ferromagnetic surfaces. Even in zero-GPS and 18 m/s crosswinds, position drift stays under 0.8%.”
+                    </div>
+
+                    <div class="dialogue-turn">
+                        <span class="speaker client">Dr. Henrik Lindqvist (NordVind):</span>
+                        “Impressive. And what about multi-drone coordination and landing back on a pitching service vessel deck in North Sea swell?”
+                    </div>
+
+                    <div class="dialogue-turn">
+                        <span class="speaker sales">Maksym Dudarchuk (AeroDynamics):</span>
+                        “With SwarmLink Mesh, a single supervisor on the vessel dispatches 4 synchronized UAVs simultaneously — cutting turbine inspection time from 6 hours down to 85 minutes. For recovery, our GroundGuard GCS locks onto an optical AprilTag + UWB beacon on the moving deck and lands automatically within ±5 cm. Can we run a North Sea turbine simulation for your engineering team next week?”
+                    </div>
+
+                    <div class="dialogue-turn">
+                        <span class="speaker client">Dr. Henrik Lindqvist (NordVind):</span>
+                        “Yes. Send me your technical deck and EMI benchmark after the conference. If your team can retrofit our existing PX4-based quadcopters and prove a 4-drone swarm by Q3, we have Q2 budget ready for a pilot.”
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 8: FOLLOW-UP #1, FOLLOW-UP #2, CONVERSION & FURTHER COMMUNICATION -->
+        <section class="stage-panel">
+            <span class="eyebrow">Stage 08 // Structured Post-Conference Sales Cadence &amp; Deal Conversion</span>
+            <h2 class="panel-title">Follow-Up Sequence &amp; Client Conversion</h2>
+            <div class="divider"></div>
+
+            <div class="pipeline-bar">
+                <div class="pipe-step">
+                    01. First Follow-Up
+                    <span>Mar 19, 2027 (24h Post-Show)</span>
+                </div>
+                <div class="pipe-step">
+                    02. Second Follow-Up
+                    <span>Mar 25, 2027 (Custom Sim + ROI)</span>
+                </div>
+                <div class="pipe-step won">
+                    03. Client Conversion
+                    <span>Mar 26, 2027 ($148k Pilot Approved)</span>
+                </div>
+                <div class="pipe-step">
+                    04. Further Comm &amp; Kickoff
+                    <span>Mar 29, 2027 (Proposal &amp; Jira)</span>
+                </div>
+            </div>
+
+            <!-- 1. FIRST FOLLOW-UP -->
+            <div class="email-card">
+                <div class="email-card-head">
+                    <div>
+                        <strong>Subject:</strong> Great meeting at XPONENTIAL Düsseldorf (Booth B4-22) — AeroDynamics VIO &amp; Swarm Deck for NordVind
+                        <div style="font-size:0.74rem; color:#555;">From: Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt; → To: Dr. Henrik Lindqvist &lt;h.lindqvist@nordvind-offshore.de&gt;</div>
+                    </div>
+                    <span class="email-badge">01 // First Follow-Up • Mar 19, 2027</span>
+                </div>
+                <div class="email-card-body">
+                    <p>Dear Dr. Lindqvist,</p>
+                    <p>Thank you for visiting the <strong>AeroDynamics</strong> booth (#B4-22) at XPONENTIAL Europe in Düsseldorf on Tuesday. I thoroughly enjoyed our discussion regarding NordVind’s 420-turbine North Sea fleet and the challenge of magnetometer/RTK failures near 15MW steel nacelles.</p>
+                    <p>As promised, I am attaching our corporate pitch deck and our <strong>High-EMI GNSS-Denied VIO Benchmark Report</strong> showing how AeroNav maintains ±4 cm hover accuracy at 1.5m blade standoff without compass dependency.</p>
+                    <p>Our Chief Architect, Dmytro Koval, is configuring a custom Hardware-in-the-Loop simulation modeled on a 15MW offshore wind turbine in 16 m/s gusts. Would next Thursday (March 25) at 14:00 CET work for a 30-minute technical walkthrough with your avionics lead?</p>
+                    <p>Best regards,<br><strong>Maksym Dudarchuk</strong> | Head of Sales, AeroDynamics | +380 98 983 1308 | aerodynamics.com</p>
+                    <div>
+                        <a href="presentation.html" class="attachment-pill">📎 AeroDynamics_Corporate_Pitch_Deck_2027.pdf</a>
+                        <span class="attachment-pill">📎 AeroNav_VIO_High_EMI_Benchmark_Report.pdf</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. SECOND FOLLOW-UP -->
+            <div class="email-card">
+                <div class="email-card-head">
+                    <div>
+                        <strong>Subject:</strong> Re: Custom 4-UAV North Sea Turbine Simulation Ready + Vessel ROI Calculation for NordVind
+                        <div style="font-size:0.74rem; color:#555;">From: Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt; → To: Dr. Henrik Lindqvist &lt;h.lindqvist@nordvind-offshore.de&gt;</div>
+                    </div>
+                    <span class="email-badge">02 // Second Follow-Up • Mar 25, 2027</span>
+                </div>
+                <div class="email-card-body">
+                    <p>Dear Dr. Lindqvist,</p>
+                    <p>Following up on my previous note as I know post-XPONENTIAL schedules are packed. Over the past 5 days, our R&amp;D team in Kyiv completed the <strong>4-UAV synchronized blade inspection simulation</strong> using your PX4 quadcopter aerodynamic profile:</p>
+                    <p>• <strong>Inspection Time per 15MW Turbine:</strong> Reduced from 72 minutes (single drone) to <strong>19 minutes</strong> (4-drone SwarmLink mesh).<br>
+                    • <strong>Projected Vessel Charter Savings:</strong> Saving 38 offshore vessel days per season = <strong>€684,000 annual OPEX reduction</strong>.<br>
+                    • <strong>Moving Deck Recovery:</strong> 100/100 successful optical AprilTag + UWB landings under 2.5m wave heave simulation.</p>
+                    <p>I have drafted an executive outline for a <strong>4-Sprint (8-week) Phase 1 Integration Pilot</strong> so your team can evaluate the exact engineering scope and architecture. Let me know if we can review this tomorrow.</p>
+                    <p>Warm regards,<br><strong>Maksym Dudarchuk</strong> | Head of Sales, AeroDynamics | +380 98 983 1308</p>
+                    <div>
+                        <span class="attachment-pill">🎬 NordVind_4UAV_Swarm_Simulation_Capture.mp4</span>
+                        <span class="attachment-pill">📊 NordVind_Offshore_ROI_Calculator_2027.xlsx</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. CLIENT CONVERSION REPLY -->
+            <div class="email-card" style="border: 2px solid #1b7e3c;">
+                <div class="email-card-head" style="background: #eefaf2;">
+                    <div>
+                        <strong>Subject:</strong> Re: Custom 4-UAV North Sea Turbine Simulation Ready — PILOT APPROVED / Request for Formal Proposal &amp; Architecture
+                        <div style="font-size:0.74rem; color:#222;">From: Dr. Henrik Lindqvist &lt;h.lindqvist@nordvind-offshore.de&gt; → To: Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt;</div>
+                    </div>
+                    <span class="email-badge converted">03 // Client Conversion • Mar 26, 2027</span>
+                </div>
+                <div class="email-card-body">
+                    <p>Hi Maksym,</p>
+                    <p>Apologies for the brief delay — I was presenting your 4-UAV simulation video and the €684k vessel-day ROI analysis to our COO and Offshore Operations Board this morning.</p>
+                    <p><strong>Good news: the Board has greenlit the Phase 1 Pilot with AeroDynamics!</strong> We have allocated up to <strong>$150,000 USD</strong> for the 4-sprint software integration, Vessel Ground Control Station setup, and North Sea trial on 4 of our PX4 heavy quadcopters.</p>
+                    <p>To finalize procurement sign-off by Monday, please send over:<br>
+                    1. Your formal <strong>Commercial &amp; Technical Proposal</strong> (pricing breakdown, engineer involvement, payment milestones, and timeline).<br>
+                    2. A detailed <strong>System Architecture Description</strong> showing how AeroNav VIO, SwarmLink, and GroundGuard integrate with our onboard Jetson Orin NX and vessel server.<br>
+                    3. A transparent <strong>4-Sprint Engineering Task Backlog</strong> so our technical PMO can track deliverables.</p>
+                    <p>Best regards,<br><strong>Dr. Henrik Lindqvist</strong> | VP of Autonomous Fleet Operations | NordVind Offshore Systems GmbH (Hamburg)</p>
+                </div>
+            </div>
+
+            <!-- 4. FURTHER COMMUNICATION & HANDOFF TO ARCHITECTURE/DELIVERY -->
+            <div class="email-card">
+                <div class="email-card-head">
+                    <div>
+                        <strong>Subject:</strong> DELIVERED: Formal Proposal, System Architecture Description &amp; 4-Sprint Jira/GitHub Backlog (#PROP-2027-NV01)
+                        <div style="font-size:0.74rem; color:#555;">From: Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt; → To: Dr. Henrik Lindqvist &lt;h.lindqvist@nordvind-offshore.de&gt;</div>
+                    </div>
+                    <span class="email-badge">04 // Further Communication • Mar 29, 2027</span>
+                </div>
+                <div class="email-card-body">
+                    <p>Dear Henrik,</p>
+                    <p>Fantastic news! Thank you for the trust and rapid Board approval. Our Chief Architect Dmytro Koval and I have prepared the complete technical and commercial package for NordVind Offshore Systems:</p>
+                    <p>1. <strong>Formal Proposal (#PROP-2027-NV01 — $148,000 Fixed-Cap Pilot):</strong> Includes full team allocation (6 engineers across 4 sprints), Gantt schedule, and 30% / 40% / 30% milestone payment terms.<br>
+                    2. <strong>System Architecture Description (ARC-01 through ARC-05):</strong> Full subsystem breakdown covering Edge VIO, SwarmLink DDS Mesh, PX4 Control Bridge, Vessel GCS, and Cloud Defect Pipeline.<br>
+                    3. <strong>Shared Project Tracker Board:</strong> All 20 engineering tasks decomposed directly from the 5 architectural components (`ARC-01`..`ARC-05`) across Sprints 1–4.</p>
+                    <p>Click the links below to inspect the Proposal, Architecture Description, and live Task Board ahead of our Kickoff Call tomorrow at 10:00 CET.</p>
+                    <p>Best regards,<br><strong>Maksym Dudarchuk</strong> | Head of Sales, AeroDynamics | +380 98 983 1308 | dudarchuk.maksym@aerodynamics.com</p>
+                    <div>
+                        <a href="proposal-architecture.html" class="attachment-pill">📄 Open Stage 9: Proposal &amp; Architecture Description →</a>
+                        <a href="tasks.html" class="attachment-pill">📋 Open Stage 10: Decomposed Engineering Task Board →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

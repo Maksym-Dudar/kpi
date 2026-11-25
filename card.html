@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Card — Maksym Dudarchuk | AeroDynamics</title>
+    <meta name="description" content="Personal business card of Maksym Dudarchuk - HEAD OF SALES at AeroDynamics.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .top-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(17, 17, 17, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            font-family: 'Montserrat', sans-serif;
+        }
+        .top-nav-brand {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .top-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .top-nav-links a:hover, .top-nav-links a.active {
+            color: #111;
+            background: #fff;
+            font-weight: 600;
+        }
+        .view-controls {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+            background: #ffffff;
+            padding: 10px 18px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .view-btn {
+            background: transparent;
+            border: 1px solid #111;
+            color: #111;
+            padding: 6px 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .view-btn.active, .view-btn:hover {
+            background: #111;
+            color: #fff;
+        }
+        body.side-by-side {
+            padding-top: 60px;
+        }
+        body.side-by-side .card-container {
+            max-width: 1120px;
+            width: 95vw;
+            aspect-ratio: auto;
+        }
+        body.side-by-side .card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            transform: none !important;
+            box-shadow: none;
+            background: transparent;
+        }
+        body.side-by-side .card-face {
+            position: relative;
+            aspect-ratio: 1.75;
+            transform: none !important;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav-bar">
+        <a href="index.html" class="top-nav-brand">AeroDynamics // Attestation #2</a>
+        <div class="top-nav-links">
+            <a href="index.html">1-2. Website</a>
+            <a href="presentation.html">3. Pitch Deck</a>
+            <a href="card.html" class="active">4a. Business Card</a>
+            <a href="poster.html">4b. Roll-Up Poster</a>
+            <a href="conference-travel.html">5-6. Conference &amp; Travel</a>
+            <a href="client-crm.html">7-8. Client &amp; Follow-Ups</a>
+            <a href="proposal-architecture.html">9. Proposal &amp; Arch</a>
+            <a href="tasks.html">10. Tasks Board</a>
+        </div>
+    </nav>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="cardElement">
+            <!-- Front of the card -->
+            <div class="card-face card-front">
+                <div class="logo-top-right">
+                    <img src="logo.png" alt="AeroDynamics Logo" class="logo-small">
+                </div>
+                <div class="info-left-center">
+                    <h1 class="name">MAKSYM DUDARCHUK</h1>
+                    <h2 class="title">HEAD OF SALES</h2>
+                    <div class="divider"></div>
+                    <p class="company">AeroDynamics</p>
+                </div>
+            </div>
+            <!-- Back of the card -->
+            <div class="card-face card-back">
+                <div class="slogan-top-left">
+                    <p>Advantage in the sky.</p>
+                    <p>Safety on the ground.</p>
+                </div>
+                <div class="qr-container">
+                    <!-- Generates a QR code with name, phone, website, and email -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Maksym%20Dudarchuk%0AHEAD%20OF%20SALES%20-%20AeroDynamics%0A%2B380%2098%20983%201308%0Ahttps%3A%2F%2Faerodynamics.com%0Adudarchuk.maksym%40aerodynamics.com" alt="QR Code" class="qr-code">
+                </div>
+                <div class="contact-info">
+                    <p>+380 98 983 1308</p>
+                    <p>aerodynamics.com</p>
+                    <p>dudarchuk.maksym@aerodynamics.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="view-controls">
+        <button class="view-btn active" id="btn3d" onclick="setMode('3d')">Interactive 3D Flip (Hover)</button>
+        <button class="view-btn" id="btnBoth" onclick="setMode('both')">Show Both Sides (Print Layout)</button>
+    </div>
+
+    <script>
+        function setMode(mode) {
+            const body = document.body;
+            const btn3d = document.getElementById('btn3d');
+            const btnBoth = document.getElementById('btnBoth');
+            if (mode === 'both') {
+                body.classList.add('side-by-side');
+                btnBoth.classList.add('active');
+                btn3d.classList.remove('active');
+            } else {
+                body.classList.remove('side-by-side');
+                btn3d.classList.add('active');
+                btnBoth.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

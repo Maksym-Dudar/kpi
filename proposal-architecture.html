@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 9: Commercial Proposal &amp; Architecture Description — AeroDynamics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f2f2f2;
+            color: #111111;
+            padding-top: 52px;
+            line-height: 1.6;
+        }
+        .top-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(17, 17, 17, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .top-nav-brand {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .top-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .top-nav-links a:hover, .top-nav-links a.active {
+            color: #111;
+            background: #fff;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 32px auto 64px;
+            padding: 0 20px;
+        }
+        .doc-panel {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.12);
+            padding: 48px;
+            margin-bottom: 36px;
+        }
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #111;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #666;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .doc-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .doc-meta-box {
+            text-align: right;
+            font-size: 0.78rem;
+            color: #444;
+        }
+        .section-h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 28px 0 14px;
+            border-left: 4px solid #111;
+            padding-left: 12px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin: 14px 0 24px;
+        }
+        table.data-table th, table.data-table td {
+            border: 1px solid rgba(0,0,0,0.12);
+            padding: 11px 14px;
+            text-align: left;
+        }
+        table.data-table th {
+            background: #111111;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+        table.data-table tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* Gantt Chart Visual */
+        .gantt-bar-wrap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            width: 100%;
+        }
+        .gantt-cell {
+            height: 22px;
+            border-radius: 3px;
+            background: #eee;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .gantt-cell.active {
+            background: #111111;
+        }
+        .gantt-cell.milestone {
+            background: #1b7e3c;
+        }
+
+        /* Architecture Visual Diagram */
+        .arch-diagram {
+            background: #111111;
+            color: #ffffff;
+            padding: 32px;
+            border-radius: 8px;
+            margin: 20px 0 28px;
+        }
+        .arch-layers {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .arch-box {
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.05);
+            padding: 18px 14px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .arch-code {
+            display: inline-block;
+            background: #ffffff;
+            color: #111111;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .arch-box h4 {
+            font-size: 0.86rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .arch-box p {
+            font-size: 0.73rem;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+        .arch-tech {
+            font-size: 0.65rem;
+            color: #999;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 8px;
+        }
+
+        /* Subsystem Detail Cards */
+        .subsystem-card {
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 6px;
+            padding: 24px;
+            background: #fafafa;
+            margin-bottom: 18px;
+        }
+        .subsystem-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .subsystem-id {
+            background: #111;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+        .trace-link {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #111;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .grid-3, .arch-layers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav-bar">
+        <a href="index.html" class="top-nav-brand">AeroDynamics // Attestation #2</a>
+        <div class="top-nav-links">
+            <a href="index.html">1-2. Website</a>
+            <a href="presentation.html">3. Pitch Deck</a>
+            <a href="card.html">4a. Business Card</a>
+            <a href="poster.html">4b. Roll-Up Poster</a>
+            <a href="conference-travel.html">5-6. Conference &amp; Travel</a>
+            <a href="client-crm.html">7-8. Client &amp; Follow-Ups</a>
+            <a href="proposal-architecture.html" class="active">9. Proposal &amp; Arch</a>
+            <a href="tasks.html">10. Tasks Board</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- PART 9A: COMMERCIAL & TECHNICAL PROPOSAL -->
+        <section class="doc-panel">
+            <div class="doc-header">
+                <div>
+                    <span class="eyebrow">Stage 09 (Part 1) // Commercial &amp; Technical Proposal</span>
+                    <h1 class="doc-title">PROPOSAL #PROP-2027-NV01</h1>
+                    <p style="font-size:0.9rem; color:#444; margin-top:4px;">
+                        <strong>Project:</strong> AeroNav VIO &amp; 4-UAV Swarm Autonomy Pilot for North Sea Wind Turbine Inspection
+                    </p>
+                </div>
+                <div class="doc-meta-box">
+                    <strong>Prepared For:</strong> NordVind Offshore Systems GmbH (Dr. Henrik Lindqvist)<br>
+                    <strong>Prepared By:</strong> Maksym Dudarchuk (Head of Sales) &amp; Dmytro Koval (Chief Architect)<br>
+                    <strong>Date:</strong> March 29, 2027 &nbsp;|&nbsp; <strong>Validity:</strong> 30 Days
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <h3 class="section-h3" style="margin-top:0;">1. Executive Summary &amp; Business Value</h3>
+                    <p style="font-size:0.85rem; color:#333; margin-bottom:12px;">
+                        Following our technical discovery at <strong>XPONENTIAL Europe 2027 (Düsseldorf)</strong>, AeroDynamics proposes an 8-week (4-Sprint) software integration and offshore verification pilot to retrofit <strong>4 NordVind PX4 heavy quadcopters</strong> with our GNSS-denied <strong>AeroNav VIO</strong>, <strong>SwarmLink Mesh</strong>, and <strong>GroundGuard Vessel GCS</strong>.
+                    </p>
+                    <ul style="font-size:0.84rem; color:#333; padding-left:18px;">
+                        <li><strong>Eliminate EMI Crashes:</strong> 0% magnetometer reliance within 1.5m of 15MW steel turbine nacelles.</li>
+                        <li><strong>4x Throughput:</strong> 1 vessel operator supervises 4 drones simultaneously (72 min → 19 min per turbine).</li>
+                        <li><strong>ROI Payback:</strong> €684,000/year saved in offshore vessel charter days (100% payback in &lt;2.5 months).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="section-h3" style="margin-top:0;">2. Payment Models &amp; Selected Contract Structure</h3>
+                    <p style="font-size:0.84rem; color:#333; margin-bottom:10px;">
+                        We offer three commercial engagement models; NordVind selected <strong>Option A (Fixed-Price Milestone Pilot + SaaS Fleet License)</strong>:
+                    </p>
+                    <table class="data-table" style="margin-bottom:0;">
+                        <thead>
+                            <tr>
+                                <th>Payment Milestone (Option A — Selected)</th>
+                                <th>Trigger / Deliverable</th>
+                                <th>Share</th>
+                                <th>Amount (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>M1: Kickoff &amp; Architecture Freeze</strong></td>
+                                <td>Contract signature + Sprint 1 start</td>
+                                <td>30%</td>
+                                <td><strong>$44,400</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>M2: HIL Swarm &amp; VIO Acceptance</strong></td>
+                                <td>End of Sprint 2 (90Hz VIO + 4-UAV Mesh pass)</td>
+                                <td>40%</td>
+                                <td><strong>$59,200</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>M3: Offshore Vessel Trial Sign-Off</strong></td>
+                                <td>End of Sprint 4 (North Sea deck landing &amp; ERP sync)</td>
+                                <td>30%</td>
+                                <td><strong>$44,400</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>TOTAL PHASE 1 PILOT CONTRACT VALUE</strong></td>
+                                <td><strong>100%</strong></td>
+                                <td><strong>$148,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Engineer Involvement & Cost Breakdown -->
+            <h3 class="section-h3">3. Engineer Involvement, Rates &amp; Cost Breakdown (4 Sprints / 8 Weeks)</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Role / Specialist</th>
+                        <th>Assigned Architecture Modules</th>
+                        <th>Involvement (%)</th>
+                        <th>Total Hours (8 Wks)</th>
+                        <th>Rate ($/hr)</th>
+                        <th>Cost (USD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Chief System Architect</strong> (Dmytro Koval)</td>
+                        <td>ARC-01, ARC-02, System Integration &amp; HIL Sign-off</td>
+                        <td>75% FTE</td>
+                        <td>240 hrs</td>
+                        <td>$110/hr</td>
+                        <td>$26,400</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Senior Computer Vision / VIO Engineer</strong></td>
+                        <td>ARC-01 (Stereo + LiDAR Odometry, High-EMI Filter)</td>
+                        <td>100% FTE</td>
+                        <td>320 hrs</td>
+                        <td>$95/hr</td>
+                        <td>$30,400</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Embedded Flight Control &amp; PX4 Engineer</strong></td>
+                        <td>ARC-02 (PX4 Offboard Bridge, Optical Deck Landing)</td>
+                        <td>100% FTE</td>
+                        <td>320 hrs</td>
+                        <td>$90/hr</td>
+                        <td>$28,800</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Swarm Networking &amp; Embedded C++ Engineer</strong></td>
+                        <td>ARC-03 (SwarmLink DDS/MAVLink2 Mesh, Collision Voxel)</td>
+                        <td>100% FTE</td>
+                        <td>320 hrs</td>
+                        <td>$90/hr</td>
+                        <td>$28,800</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Full-Stack GCS &amp; Cloud Telemetry Engineer</strong></td>
+                        <td>ARC-04 (Vessel 3D GCS) &amp; ARC-05 (Defect AI + SAP Sync)</td>
+                        <td>75% FTE</td>
+                        <td>240 hrs</td>
+                        <td>$85/hr</td>
+                        <td>$20,400</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flight QA &amp; Offshore Field Engineer</strong></td>
+                        <td>ARC-01..05 Verification, Gazebo SITL &amp; North Sea Trial</td>
+                        <td>50% FTE</td>
+                        <td>160 hrs</td>
+                        <td>$82.50/hr</td>
+                        <td>$13,200</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"><strong>TOTAL ENGINEERING EFFORT &amp; PILOT BUDGET</strong></td>
+                        <td><strong>1,600 hrs</strong></td>
+                        <td><strong>Avg $92.50/hr</strong></td>
+                        <td><strong>$148,000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Gantt Chart across 4 Sprints -->
+            <h3 class="section-h3">4. Project Roadmap &amp; 4-Sprint Gantt Chart (April – May 2027)</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:28%;">Workstream / Architecture Module</th>
+                        <th style="width:22%;">Key Deliverable</th>
+                        <th>Sprint 1 (W1–W2)</th>
+                        <th>Sprint 2 (W3–W4)</th>
+                        <th>Sprint 3 (W5–W6)</th>
+                        <th>Sprint 4 (W7–W8)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ARC-01: Edge VIO Perception</strong></td>
+                        <td>90Hz Stereo+LiDAR SLAM without compass</td>
+                        <td><div class="gantt-cell active">S1: Calibration &amp; EMI</div></td>
+                        <td><div class="gantt-cell active">S2: Blade Lock VIO</div></td>
+                        <td><div class="gantt-cell"></div></td>
+                        <td><div class="gantt-cell"></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARC-02: PX4 Flight Control &amp; Safety</strong></td>
+                        <td>SIL-3 Geofence &amp; Moving Vessel Deck Landing</td>
+                        <td><div class="gantt-cell active">S1: PX4 Bridge</div></td>
+                        <td><div class="gantt-cell active">S2: SIL-3 Watchdog</div></td>
+                        <td><div class="gantt-cell active">S3: AprilTag+UWB</div></td>
+                        <td><div class="gantt-cell"></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARC-03: SwarmLink Mesh Protocol</strong></td>
+                        <td>4-UAV P2P Voxel Map &amp; Collision Avoidance</td>
+                        <td><div class="gantt-cell"></div></td>
+                        <td><div class="gantt-cell active">S2: DDS Mesh Core</div></td>
+                        <td><div class="gantt-cell active">S3: 4-UAV Auction</div></td>
+                        <td><div class="gantt-cell"></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARC-04: Vessel Ground Control (GCS)</strong></td>
+                        <td>3D Digital Twin UI &amp; Quad WebRTC Feeds</td>
+                        <td><div class="gantt-cell"></div></td>
+                        <td><div class="gantt-cell"></div></td>
+                        <td><div class="gantt-cell active">S3: 3D Twin &amp; Video</div></td>
+                        <td><div class="gantt-cell active">S4: Operator Deck Console</div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARC-05: Cloud Analytics &amp; Field Trial</strong></td>
+                        <td>Automated Blade Crack PDF/SAP Report + Sea Trial</td>
+                        <td><div class="gantt-cell"></div></td>
+                        <td><div class="gantt-cell milestone">M2: HIL Sign-Off</div></td>
+                        <td><div class="gantt-cell"></div></td>
+                        <td><div class="gantt-cell milestone">S4 / M3: Offshore Trial</div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- PART 9B: SYSTEM ARCHITECTURE DESCRIPTION -->
+        <section class="doc-panel">
+            <div class="doc-header">
+                <div>
+                    <span class="eyebrow">Stage 09 (Part 2) // ISO/IEC/IEEE 42010 System Architecture Description</span>
+                    <h2 class="doc-title">SYSTEM ARCHITECTURE DESCRIPTION (ARC-01 .. ARC-05)</h2>
+                    <p style="font-size:0.9rem; color:#444; margin-top:4px;">
+                        Direct source of truth for the 20 engineering tasks in Stage 10 (GitHub Projects / Jira / Trello Backlog).
+                    </p>
+                </div>
+                <div class="doc-meta-box">
+                    <strong>Doc ID:</strong> ARCH-AD-2027-NV01 (Rev 2.4)<br>
+                    <strong>Target Hardware:</strong> NVIDIA Jetson Orin NX 16GB + Pixhawk 6X (PX4)<br>
+                    <strong>Traceability:</strong> 100% Mapped to Sprints 1–4
+                </div>
+            </div>
+
+            <!-- High-Level Architecture Diagram -->
+            <div class="arch-diagram">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <span style="font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; color:#bbb;">End-to-End 5-Subsystem Topology (Onboard Edge → Tactical Mesh → Vessel GCS → Enterprise Cloud)</span>
+                    <span style="font-size:0.72rem; color:#fff; background:#1b7e3c; padding:3px 10px; border-radius:3px; font-weight:700;">Latency Budget: &lt;12ms P2P / 90Hz Control Loop</span>
+                </div>
+
+                <div class="arch-layers">
+                    <div class="arch-box">
+                        <div>
+                            <span class="arch-code">ARC-01</span>
+                            <h4>Edge VIO &amp; Perception</h4>
+                            <p>Stereo Fisheye + Ouster 3D LiDAR inertial fusion &amp; YOLOv9 blade crack detector on Jetson Orin NX.</p>
+                        </div>
+                        <div class="arch-tech">C++20 • CUDA 12 • TensorRT • ROS 2 Humble</div>
+                    </div>
+
+                    <div class="arch-box">
+                        <div>
+                            <span class="arch-code">ARC-02</span>
+                            <h4>Flight Control &amp; Deck Landing</h4>
+                            <p>Deterministic PX4 uXRCE-DDS bridge, SIL-3 1.5m blade geofence watchdog, AprilTag + UWB deck lock.</p>
+                        </div>
+                        <div class="arch-tech">PX4 Autopilot • uXRCE-DDS • AprilTag3 • UWB</div>
+                    </div>
+
+                    <div class="arch-box">
+                        <div>
+                            <span class="arch-code">ARC-03</span>
+                            <h4>SwarmLink Mesh Engine</h4>
+                            <p>Decentralized 4-UAV peer-to-peer COFDM radio mesh, OctoMap 3D collision voxel sharing &amp; task auction.</p>
+                        </div>
+                        <div class="arch-tech">FastDDS • MAVLink2 • AES-256-GCM • OctoMap</div>
+                    </div>
+
+                    <div class="arch-box">
+                        <div>
+                            <span class="arch-code">ARC-04</span>
+                            <h4>GroundGuard Vessel GCS</h4>
+                            <p>Rugged offshore ship console with Three.js 3D turbine twin, 4x WebRTC low-latency feeds &amp; emergency recall.</p>
+                        </div>
+                        <div class="arch-tech">React 19 • Three.js / WebGL • WebRTC • Go</div>
+                    </div>
+
+                    <div class="arch-box">
+                        <div>
+                            <span class="arch-code">ARC-05</span>
+                            <h4>Cloud Telemetry &amp; ERP</h4>
+                            <p>Post-flight high-res blade stitching, ISO defect severity scoring, TimescaleDB telemetry &amp; SAP PM webhook.</p>
+                        </div>
+                        <div class="arch-tech">Python FastAPI • TimescaleDB • S3 • SAP REST</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-h3">Detailed Subsystem Specifications &amp; Task Decomposition Mapping</h3>
+
+            <!-- ARC-01 -->
+            <div class="subsystem-card">
+                <div class="subsystem-head">
+                    <div>
+                        <span class="subsystem-id">ARC-01</span>
+                        <strong style="font-size:1rem; margin-left:10px; text-transform:uppercase; letter-spacing:1px;">Edge VIO &amp; Perception Engine (Onboard Jetson Orin NX)</strong>
+                    </div>
+                    <a href="tasks.html#arc-01" class="trace-link">Decomposed into Tasks: AD-101, AD-102, AD-103, AD-104 →</a>
+                </div>
+                <p style="font-size:0.83rem; color:#333; margin-bottom:8px;">
+                    <strong>Architectural Purpose:</strong> Replaces GPS and magnetometer near ferromagnetic 15MW wind turbine towers by tightly coupling 90Hz global-shutter stereo cameras, BMI088 IMU pre-integration, and 3D LiDAR point-cloud registration.
+                </p>
+                <p style="font-size:0.8rem; color:#555;">
+                    <strong>Key Interfaces &amp; Decomposed Components:</strong> (1) <code>AD-101</code> Stereo-Inertial + LiDAR extrinsic calibration pipeline; (2) <code>AD-102</code> High-EMI magnetometer rejection &amp; pure gyro-visual state estimator; (3) <code>AD-103</code> Turbine rotor blade surface tracking &amp; 1.5m relative pose lock; (4) <code>AD-104</code> TensorRT INT8 YOLOv9 onboard surface crack &amp; lightning-strike detector.
+                </p>
+            </div>
+
+            <!-- ARC-02 -->
+            <div class="subsystem-card">
+                <div class="subsystem-head">
+                    <div>
+                        <span class="subsystem-id">ARC-02</span>
+                        <strong style="font-size:1rem; margin-left:10px; text-transform:uppercase; letter-spacing:1px;">Deterministic Flight Control, Safety Watchdog &amp; Vessel Landing</strong>
+                    </div>
+                    <a href="tasks.html#arc-02" class="trace-link">Decomposed into Tasks: AD-201, AD-202, AD-203, AD-204 →</a>
+                </div>
+                <p style="font-size:0.83rem; color:#333; margin-bottom:8px;">
+                    <strong>Architectural Purpose:</strong> Bridges ROS 2 VIO pose estimates into the real-time PX4 Flight Controller over uXRCE-DDS while enforcing hardware-level SIL-3 collision envelopes and executing automated landings onto pitching ship decks.
+                </p>
+                <p style="font-size:0.8rem; color:#555;">
+                    <strong>Key Interfaces &amp; Decomposed Components:</strong> (1) <code>AD-201</code> uXRCE-DDS external vision pose injector into PX4 EKF2 at 100Hz; (2) <code>AD-202</code> SIL-3 independent safety cylinder watchdog (hard-braking at &lt;1.2m from obstacle); (3) <code>AD-203</code> Moving vessel deck heave predictor using AprilTag3 + UWB ranging; (4) <code>AD-204</code> Beaufort-6 wind-gust disturbance observer &amp; motor saturation fallback.
+                </p>
+            </div>
+
+            <!-- ARC-03 -->
+            <div class="subsystem-card">
+                <div class="subsystem-head">
+                    <div>
+                        <span class="subsystem-id">ARC-03</span>
+                        <strong style="font-size:1rem; margin-left:10px; text-transform:uppercase; letter-spacing:1px;">SwarmLink P2P Mesh &amp; Multi-UAV Coordinator</strong>
+                    </div>
+                    <a href="tasks.html#arc-03" class="trace-link">Decomposed into Tasks: AD-301, AD-302, AD-303, AD-304 →</a>
+                </div>
+                <p style="font-size:0.83rem; color:#333; margin-bottom:8px;">
+                    <strong>Architectural Purpose:</strong> Connects 4 concurrent inspection UAVs over COFDM tactical radio so they partition the 3 turbine blades + tower autonomously without colliding or losing sync if one UAV drops out.
+                </p>
+                <p style="font-size:0.8rem; color:#555;">
+                    <strong>Key Interfaces &amp; Decomposed Components:</strong> (1) <code>AD-301</code> FastDDS / MAVLink2 P2P mesh transport with &lt;12ms heartbeat &amp; AES-256-GCM encryption; (2) <code>AD-302</code> Distributed 3D OctoMap voxel sharing &amp; inter-drone 4D trajectory deconfliction; (3) <code>AD-303</code> Autonomous 3-blade + tower task auctioning &amp; dynamic re-allocation on low battery; (4) <code>AD-304</code> Multi-hop radio relay mode when a drone flies behind the steel nacelle.
+                </p>
+            </div>
+
+            <!-- ARC-04 -->
+            <div class="subsystem-card">
+                <div class="subsystem-head">
+                    <div>
+                        <span class="subsystem-id">ARC-04</span>
+                        <strong style="font-size:1rem; margin-left:10px; text-transform:uppercase; letter-spacing:1px;">GroundGuard Vessel Ground Control Station (GCS)</strong>
+                    </div>
+                    <a href="tasks.html#arc-04" class="trace-link">Decomposed into Tasks: AD-401, AD-402, AD-403, AD-404 →</a>
+                </div>
+                <p style="font-size:0.83rem; color:#333; margin-bottom:8px;">
+                    <strong>Architectural Purpose:</strong> Provides a single supervisor aboard the offshore service vessel with real-time 3D spatial situational awareness, live quad-UAV video streams, and one-click swarm launch/recovery.
+                </p>
+                <p style="font-size:0.8rem; color:#555;">
+                    <strong>Key Interfaces &amp; Decomposed Components:</strong> (1) <code>AD-401</code> React + Three.js 3D Digital Twin of the 15MW turbine &amp; live 4-UAV pose rendering; (2) <code>AD-402</code> Low-latency WebRTC H.265 quad-video multiplexer with AI defect bounding-box overlay; (3) <code>AD-403</code> One-click Swarm Dispatch &amp; Emergency All-Return-To-Vessel state machine UI; (4) <code>AD-404</code> Offline vessel local telemetry recorder &amp; pre-flight automated health checklist.
+                </p>
+            </div>
+
+            <!-- ARC-05 -->
+            <div class="subsystem-card" style="margin-bottom:0;">
+                <div class="subsystem-head">
+                    <div>
+                        <span class="subsystem-id">ARC-05</span>
+                        <strong style="font-size:1rem; margin-left:10px; text-transform:uppercase; letter-spacing:1px;">Cloud Fleet Analytics, Defect Pipeline &amp; Offshore Verification</strong>
+                    </div>
+                    <a href="tasks.html#arc-05" class="trace-link">Decomposed into Tasks: AD-501, AD-502, AD-503, AD-504 →</a>
+                </div>
+                <p style="font-size:0.83rem; color:#333; margin-bottom:8px;">
+                    <strong>Architectural Purpose:</strong> Aggregates flight telemetry into TimescaleDB, stitches centimetre-accurate blade defect maps, and pushes work orders directly into NordVind’s SAP Plant Maintenance ERP.
+                </p>
+                <p style="font-size:0.8rem; color:#555;">
+                    <strong>Key Interfaces &amp; Decomposed Components:</strong> (1) <code>AD-501</code> FastAPI + TimescaleDB telemetry ingestion service &amp; S3 raw imagery sync over Starlink maritime; (2) <code>AD-502</code> Automated blade defect stitching &amp; IEC 61400-5 severity classification report generator; (3) <code>AD-503</code> SAP Plant Maintenance (PM) REST API webhook connector for automated repair tickets; (4) <code>AD-504</code> Full 4-UAV North Sea Offshore Acceptance Trial &amp; EASA SORA safety dossier sign-off.
+                </p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stages 5 &amp; 6: XPONENTIAL Europe 2027 &amp; Corporate Travel — AeroDynamics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f2f2f2;
+            color: #111111;
+            padding-top: 52px;
+            line-height: 1.6;
+        }
+        .top-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(17, 17, 17, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .top-nav-brand {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .top-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .top-nav-links a:hover, .top-nav-links a.active {
+            color: #111;
+            background: #fff;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 32px auto 64px;
+            padding: 0 20px;
+        }
+        .stage-panel {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 44px;
+            margin-bottom: 36px;
+        }
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #666;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .panel-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .divider {
+            width: 55px;
+            height: 2px;
+            background: #111;
+            margin-bottom: 24px;
+        }
+
+        /* Real 2027 Conference Verification Banner */
+        .conf-verify-card {
+            background: #111111;
+            color: #ffffff;
+            padding: 28px 32px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .conf-verify-card h3 {
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .conf-verify-card p {
+            font-size: 0.84rem;
+            color: #ccc;
+        }
+        .conf-link-btn {
+            background: #ffffff;
+            color: #111111;
+            padding: 12px 22px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+        }
+
+        /* Email Thread Component */
+        .email-thread {
+            border: 1px solid rgba(0,0,0,0.12);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fafafa;
+        }
+        .email-header-bar {
+            background: #222;
+            color: #fff;
+            padding: 12px 18px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+        .email-msg {
+            padding: 20px 22px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            background: #fff;
+        }
+        .email-msg:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .email-meta {
+            font-size: 0.75rem;
+            color: #555;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            padding-bottom: 8px;
+        }
+        .email-meta strong {
+            color: #111;
+        }
+        .email-body {
+            font-size: 0.83rem;
+            color: #222;
+            line-height: 1.55;
+        }
+        .email-body p {
+            margin-bottom: 10px;
+        }
+
+        /* Invoice & Exhibitor Pass */
+        .invoice-card {
+            border: 1.5px solid #111;
+            border-radius: 6px;
+            padding: 26px;
+            background: #fff;
+            position: relative;
+        }
+        .paid-stamp {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            border: 2px solid #1b7e3c;
+            color: #1b7e3c;
+            padding: 4px 12px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transform: rotate(-5deg);
+        }
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.78rem;
+        }
+        .invoice-table th, .invoice-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .invoice-table th {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #666;
+        }
+
+        /* Stage 6 Itinerary Timeline */
+        .itinerary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 24px;
+        }
+        .step-card {
+            border: 1px solid rgba(0,0,0,0.12);
+            padding: 20px;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .step-card .step-date {
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            background: #111;
+            padding: 3px 8px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .step-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .step-card p {
+            font-size: 0.78rem;
+            color: #555;
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .itinerary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav-bar">
+        <a href="index.html" class="top-nav-brand">AeroDynamics // Attestation #2</a>
+        <div class="top-nav-links">
+            <a href="index.html">1-2. Website</a>
+            <a href="presentation.html">3. Pitch Deck</a>
+            <a href="card.html">4a. Business Card</a>
+            <a href="poster.html">4b. Roll-Up Poster</a>
+            <a href="conference-travel.html" class="active">5-6. Conference &amp; Travel</a>
+            <a href="client-crm.html">7-8. Client &amp; Follow-Ups</a>
+            <a href="proposal-architecture.html">9. Proposal &amp; Arch</a>
+            <a href="tasks.html">10. Tasks Board</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- STAGE 5: REAL 2027 CONFERENCE, ORGANIZER AGREEMENT & PAYMENT -->
+        <section class="stage-panel">
+            <span class="eyebrow">Stage 05 // Real 2027 Conference Registration &amp; Organizer Agreement</span>
+            <h1 class="panel-title">XPONENTIAL Europe 2027 — Düsseldorf, Germany</h1>
+            <div class="divider"></div>
+
+            <div class="conf-verify-card">
+                <div>
+                    <span style="font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:#aaa;">Verified Real-World 2027 Exhibition (AUVSI &amp; Messe Düsseldorf)</span>
+                    <h3>XPONENTIAL Europe 2027 — European Forum for Uncrewed Systems</h3>
+                    <p><strong>Dates:</strong> March 16–18, 2027 &nbsp;|&nbsp; <strong>Venue:</strong> Messe Düsseldorf, Stockumer Kirchstraße 61, 40474 Düsseldorf, Germany</p>
+                    <p><strong>AeroDynamics Allocation:</strong> Hall 4 (Autonomous Navigation &amp; Maritime Robotics), Booth <strong>#B4-22</strong> (12 m² Smart Shell Package)</p>
+                </div>
+                <a href="https://www.xponential-europe.com" target="_blank" rel="noopener" class="conf-link-btn">Open Official 2027 Site ↗</a>
+            </div>
+
+            <div class="grid-2">
+                <!-- Organizer Email Thread -->
+                <div class="email-thread">
+                    <div class="email-header-bar">
+                        <span>Mail Thread // Exhibitor Onboarding XPONENTIAL Europe 2027</span>
+                        <span>3 Messages</span>
+                    </div>
+
+                    <div class="email-msg">
+                        <div class="email-meta">
+                            <strong>From:</strong> Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt;<br>
+                            <strong>To:</strong> Exhibitor Relations &lt;exhibitors@xponential-europe.com&gt;<br>
+                            <strong>Date:</strong> January 14, 2027, 10:18 CET<br>
+                            <strong>Subject:</strong> Exhibitor Application — AeroDynamics (Hall 4, Autonomous UAV Software)
+                        </div>
+                        <div class="email-body">
+                            <p>Dear Messe Düsseldorf &amp; XPONENTIAL Europe Organizing Team,</p>
+                            <p>On behalf of <strong>AeroDynamics</strong> (Tallinn EU / Kyiv R&amp;D), I would like to book a 12 m² corner booth in <strong>Hall 4 (Autonomous Navigation &amp; Uncrewed Aviation)</strong> for XPONENTIAL Europe 2027 (March 16–18, 2027).</p>
+                            <p>We will showcase our live Hardware-in-the-Loop <strong>AeroNav VIO &amp; SwarmLink Mesh</strong> demonstration alongside our 85×200 cm Roll-Up display. Please issue the exhibitor contract and invoice for our legal entity.</p>
+                            <p>Best regards,<br><strong>Maksym Dudarchuk</strong> | Head of Sales, AeroDynamics | +380 98 983 1308</p>
+                        </div>
+                    </div>
+
+                    <div class="email-msg">
+                        <div class="email-meta">
+                            <strong>From:</strong> Katrin Weber — Messe Düsseldorf Exhibitor Committee &lt;exhibitors@xponential-europe.com&gt;<br>
+                            <strong>To:</strong> Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt;<br>
+                            <strong>Date:</strong> January 18, 2027, 14:42 CET<br>
+                            <strong>Subject:</strong> Re: Exhibitor Application — Stand Confirmation #B4-22 &amp; Invoice #INV-2027-XPO-0492
+                        </div>
+                        <div class="email-body">
+                            <p>Dear Mr. Dudarchuk,</p>
+                            <p>We are delighted to confirm AeroDynamics as an official exhibitor at <strong>XPONENTIAL Europe 2027 (March 16–18, 2027)</strong>. We have allocated <strong>Booth #B4-22 in Hall 4</strong>, directly adjacent to the Maritime &amp; Offshore Energy Buyers Lounge.</p>
+                            <p>Attached is Invoice <strong>#INV-2027-XPO-0492</strong> for €4,850.00 (incl. 12 m² Smart Stand, high-speed Gigabit Ethernet for your telemetry demo, 2 Exhibitor VIP Passes, and listing in the official XPONENTIAL Matchmaking App).</p>
+                        </div>
+                    </div>
+
+                    <div class="email-msg">
+                        <div class="email-meta">
+                            <strong>From:</strong> Katrin Weber — Messe Düsseldorf Exhibitor Committee &lt;exhibitors@xponential-europe.com&gt;<br>
+                            <strong>To:</strong> Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt;<br>
+                            <strong>Date:</strong> January 21, 2027, 09:15 CET<br>
+                            <strong>Subject:</strong> PAYMENT RECEIVED — Exhibitor Pass &amp; Setup Credentials Issued (Booth #B4-22)
+                        </div>
+                        <div class="email-body">
+                            <p>Dear Mr. Dudarchuk,</p>
+                            <p>We confirm receipt of your SEPA wire transfer of <strong>€4,850.00</strong> (Transaction Ref: <code>SEPA-AD-2027-88412</code>). Your Exhibitor Badges for <strong>Maksym Dudarchuk (Head of Sales)</strong> and <strong>Dmytro Koval (Lead VIO Architect)</strong> are now active. Early booth setup opens on <strong>March 15, 2027 at 13:00 CET</strong> via Gate North B.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice & Badge Card -->
+                <div style="display:flex; flex-direction:column; gap:22px;">
+                    <div class="invoice-card">
+                        <div class="paid-stamp">PAID • SEPA VERIFIED</div>
+                        <span style="font-size:0.65rem; letter-spacing:2.5px; text-transform:uppercase; color:#666;">Messe Düsseldorf GmbH // Official Receipt</span>
+                        <h3 style="font-size:1.15rem; letter-spacing:1.5px; text-transform:uppercase; margin:6px 0 4px;">INVOICE #INV-2027-XPO-0492</h3>
+                        <p style="font-size:0.76rem; color:#555;">Billed to: AeroDynamics OÜ / LLC • Attn: Maksym Dudarchuk</p>
+
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Qty</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Hall 4 Exhibition Space (12 m², Booth #B4-22)</td>
+                                    <td>1</td>
+                                    <td>€3,400.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Smart Stand Package + 55" 4K Telemetry Display</td>
+                                    <td>1</td>
+                                    <td>€850.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Dedicated Gigabit Line &amp; Exhibitor Lead-Scan App</td>
+                                    <td>1</td>
+                                    <td>€600.00</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"><strong>TOTAL PAID (SEPA Ref: SEPA-AD-2027-88412)</strong></td>
+                                    <td><strong>€4,850.00</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size:0.72rem; color:#555;">Payment Date: Jan 21, 2027 • Budget Line: FY27 Sales &amp; Conferences ($203k pool)</p>
+                    </div>
+
+                    <div class="invoice-card" style="background:#111; color:#fff; border-color:#111;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <span style="font-size:0.62rem; letter-spacing:3px; text-transform:uppercase; color:#aaa;">Official Exhibitor Credential</span>
+                                <h3 style="font-size:1.2rem; letter-spacing:2px; margin:6px 0 2px;">MAKSYM DUDARCHUK</h3>
+                                <p style="font-size:0.74rem; letter-spacing:2.5px; color:#ccc; text-transform:uppercase;">HEAD OF SALES • AERODYNAMICS</p>
+                                <p style="font-size:0.76rem; color:#aaa; margin-top:10px;">
+                                    <strong>Event:</strong> XPONENTIAL Europe 2027 (Mar 16–18)<br>
+                                    <strong>Stand:</strong> Hall 4, Booth #B4-22<br>
+                                    <strong>Badge ID:</strong> XPO27-EXH-09412-MD
+                                </p>
+                            </div>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=XPONENTIAL-EUROPE-2027%0AEXHIBITOR%3A%20Maksym%20Dudarchuk%0AAeroDynamics%20Booth%20B4-22" alt="Badge QR" style="width:96px; height:96px; background:#fff; padding:6px; border-radius:4px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 6: TRAVEL DEPARTMENT COMMUNICATION & BUSINESS TRIP EXECUTION -->
+        <section class="stage-panel">
+            <span class="eyebrow">Stage 06 // Travel Department Coordination &amp; Business Trip Log</span>
+            <h2 class="panel-title">Corporate Travel Preparation &amp; Trip to Düsseldorf</h2>
+            <div class="divider"></div>
+
+            <div class="grid-2">
+                <!-- Internal Travel Desk Thread -->
+                <div class="email-thread">
+                    <div class="email-header-bar">
+                        <span>Internal Corporate Slack / Email // #travel-ops-dusseldorf-2027</span>
+                        <span>Travel Req #TR-2027-031</span>
+                    </div>
+
+                    <div class="email-msg">
+                        <div class="email-meta">
+                            <strong>From:</strong> Maksym Dudarchuk (Head of Sales) &lt;dudarchuk.maksym@aerodynamics.com&gt;<br>
+                            <strong>To:</strong> Olena Kovalenko (Travel &amp; Operations Manager) &lt;travel@aerodynamics.com&gt;<br>
+                            <strong>Date:</strong> February 10, 2027, 11:05 EET<br>
+                            <strong>Subject:</strong> Travel Request #TR-2027-031 — XPONENTIAL Europe 2027 (Düsseldorf, Mar 14–19)
+                        </div>
+                        <div class="email-body">
+                            <p>Hi Olena,</p>
+                            <p>Please arrange travel and equipment logistics for our delegation to <strong>XPONENTIAL Europe 2027 in Düsseldorf (March 14–19, 2027)</strong> for myself and Dmytro Koval (Lead VIO Architect):</p>
+                            <p>1. <strong>Transport:</strong> Kyiv → Warsaw (Intercity+ Train #IC-705 on Mar 14), connecting flight Warsaw Chopin (WAW) → Düsseldorf (DUS) on Mar 15 morning so we arrive before the 13:00 booth setup.<br>
+                            2. <strong>Accommodation:</strong> 4 nights near Messe Düsseldorf (Mar 15–19).<br>
+                            3. <strong>Exhibition Cargo:</strong> ATA Carnet customs declaration for 1 non-flying Jetson Orin NX HIL Demo Rig, 1 Roll-Up Poster (85×200 cm tube), and 300 printed business cards.</p>
+                        </div>
+                    </div>
+
+                    <div class="email-msg">
+                        <div class="email-meta">
+                            <strong>From:</strong> Olena Kovalenko (Travel &amp; Operations Manager) &lt;travel@aerodynamics.com&gt;<br>
+                            <strong>To:</strong> Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt;<br>
+                            <strong>Date:</strong> February 12, 2027, 16:30 EET<br>
+                            <strong>Subject:</strong> Re: APPROVED &amp; BOOKED — Travel Pack #TR-2027-031 (Flights, Hotel &amp; ATA Carnet)
+                        </div>
+                        <div class="email-body">
+                            <p>Hi Maksym, everything is booked and uploaded to your corporate wallet:</p>
+                            <p>• <strong>Rail Leg (Mar 14):</strong> Ukrzaliznytsia #IC-705 Kyiv-Pas (14:00) → Chełm/Warsaw Central, Coach 3, Seats 12A/12B.<br>
+                            • <strong>Flight Leg (Mar 15):</strong> LOT Polish Airlines <strong>LO-407</strong> WAW (07:45) → DUS (09:40), PNR: <code>AD7X9K</code> (+1 checked oversized tube for the Roll-Up Poster &amp; Pelican Case with Jetson HIL Rig).<br>
+                            • <strong>Hotel (Mar 15–19):</strong> <strong>Hotel Indigo Düsseldorf - Victoriaplatz</strong> (10 min via U78 tram directly to Messe Ost/Stockumer Kirchstr.), Conf: <code>#IHG-9938142</code>.<br>
+                            • <strong>Customs:</strong> ATA Carnet <code>#UA-2027-00419</code> stamped and placed inside the Pelican case.</p>
+                        </div>
+                    </div>
+
+                    <div class="email-msg">
+                        <div class="email-meta">
+                            <strong>From:</strong> Maksym Dudarchuk &lt;dudarchuk.maksym@aerodynamics.com&gt;<br>
+                            <strong>To:</strong> Olena Kovalenko &amp; Leadership Channel &lt;team@aerodynamics.com&gt;<br>
+                            <strong>Date:</strong> March 15, 2027, 15:40 CET<br>
+                            <strong>Subject:</strong> On-Site Check-In Complete — Booth #B4-22 Ready at Messe Düsseldorf!
+                        </div>
+                        <div class="email-body">
+                            <p>Team — landed at DUS on schedule, cleared ATA Carnet inspection in 15 minutes, and checked into Hotel Indigo. We just finished setting up <strong>Booth #B4-22 in Hall 4</strong>: the 85×200 Roll-Up Poster is mounted, business cards are on the counter, and the 90Hz AeroNav VIO simulation is running live on the 55" screen. Ready for Day 1 doors tomorrow at 09:00!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Travel Cost & Logistics Summary Card -->
+                <div class="invoice-card">
+                    <span style="font-size:0.65rem; letter-spacing:2.5px; text-transform:uppercase; color:#666;">Corporate Travel Desk // Approved Trip Dossier</span>
+                    <h3 style="font-size:1.15rem; letter-spacing:1.5px; text-transform:uppercase; margin:6px 0 12px;">TRIP ORDER #TR-2027-031</h3>
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Item / Booking Reference</th>
+                                <th>Status</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rail Kyiv ↔ Warsaw (#IC-705, 2 pax Roundtrip)</td>
+                                <td>Confirmed</td>
+                                <td>€240.00</td>
+                            </tr>
+                            <tr>
+                                <td>LOT Flights WAW ↔ DUS (LO-407 / LO-410, 2 pax + Cargo)</td>
+                                <td>PNR: AD7X9K</td>
+                                <td>€780.00</td>
+                            </tr>
+                            <tr>
+                                <td>Hotel Indigo Düsseldorf (4 Nights, 2 Rooms + Breakfast)</td>
+                                <td>#IHG-9938142</td>
+                                <td>€1,360.00</td>
+                            </tr>
+                            <tr>
+                                <td>ATA Carnet Customs &amp; Print Pack (Poster + 300 Cards)</td>
+                                <td>#UA-2027-00419</td>
+                                <td>€290.00</td>
+                            </tr>
+                            <tr>
+                                <td>Per Diem &amp; Local U78 Messe Transit Passes (5 days)</td>
+                                <td>Disbursed</td>
+                                <td>€600.00</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>TOTAL TRAVEL BUDGET</strong></td>
+                                <td><strong>€3,270.00</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:18px; padding:16px; background:#f8f8f8; border-left:3px solid #111; font-size:0.78rem;">
+                        <strong>Pre-Booked Booth Meetings (via XPONENTIAL App):</strong><br>
+                        • Mar 16, 11:30 — <em>NordVind Offshore Systems GmbH</em> (Hamburg) — VP Autonomous Fleet Ops<br>
+                        • Mar 17, 14:00 — <em>BalticGrid Transmission AS</em> (Tallinn)<br>
+                        • Mar 18, 10:30 — <em>NorthSea Maritime Patrol Consortium</em> (Rotterdam)
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Step Trip Execution Timeline -->
+            <div class="itinerary-grid">
+                <div class="step-card">
+                    <span class="step-date">MAR 14–15, 2027</span>
+                    <h4>01. Outbound Transit</h4>
+                    <p>Departed Kyiv via Intercity+ to Warsaw, boarded LOT LO-407 to Düsseldorf (DUS). Cleared customs with Pelican HIL rig &amp; Roll-Up poster.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-date">MAR 15, 13:00–16:00</span>
+                    <h4>02. Booth #B4-22 Setup</h4>
+                    <p>Collected badges at Messe Düsseldorf North Gate. Assembled Roll-Up Poster, arranged business cards, calibrated live Jetson VIO demo.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-date">MAR 16–18, 2027</span>
+                    <h4>03. Exhibition &amp; Pitching</h4>
+                    <p>Conducted 28 live booth demos. Held deep-dive technical session on Mar 16 with Dr. Henrik Lindqvist (NordVind Offshore Systems GmbH).</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-date">MAR 19, 2027</span>
+                    <h4>04. Return &amp; CRM Sync</h4>
+                    <p>Dismantled booth, flew DUS → WAW, logged 14 qualified leads into CRM, and sent Priority Follow-Up #1 to NordVind Offshore Systems.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

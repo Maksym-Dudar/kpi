@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Roll-Up Poster — AeroDynamics | XPONENTIAL Europe 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e9e9e9;
+            background-image: radial-gradient(circle at center, #f9f9f9 0%, #dcdcdc 100%);
+            min-height: 100vh;
+            padding: 84px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(17, 17, 17, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .top-nav-brand {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .top-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .top-nav-links a:hover, .top-nav-links a.active {
+            color: #111;
+            background: #fff;
+            font-weight: 600;
+        }
+
+        /* Roll-Up Stand Hardware Frame (85 x 200 cm proportion) */
+        .rollup-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .rollup-top-clamp {
+            width: 560px;
+            height: 14px;
+            background: linear-gradient(90deg, #999, #eee, #888);
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .poster-canvas {
+            width: 550px;
+            min-height: 1120px;
+            background: #ffffff;
+            color: #111111;
+            position: relative;
+            padding: 46px 44px;
+            box-shadow: 0 35px 80px rgba(0,0,0,0.22), 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .poster-canvas::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .poster-canvas::after {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            border: 1.5px solid rgba(0,0,0,0.14);
+            pointer-events: none;
+        }
+        .poster-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 28px;
+        }
+
+        .poster-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(0,0,0,0.12);
+            padding-bottom: 24px;
+        }
+        .poster-logo {
+            width: 145px;
+            height: auto;
+        }
+        .booth-badge {
+            background: #111111;
+            color: #ffffff;
+            padding: 10px 14px;
+            text-align: right;
+            border-radius: 4px;
+        }
+        .booth-badge span {
+            display: block;
+            font-size: 0.58rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #bbb;
+        }
+        .booth-badge strong {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .poster-hero h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            line-height: 1.15;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .poster-slogan {
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #444;
+            margin-bottom: 18px;
+        }
+        .poster-divider {
+            width: 65px;
+            height: 3px;
+            background: #111;
+            margin-bottom: 18px;
+        }
+        .poster-lead {
+            font-size: 0.84rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Architecture Visual Diagram inside Poster */
+        .poster-arch-box {
+            background: #111111;
+            color: #ffffff;
+            padding: 24px;
+            border-radius: 6px;
+        }
+        .poster-arch-title {
+            font-size: 0.68rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .arch-nodes {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
+        .arch-node {
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 12px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.04);
+        }
+        .arch-node strong {
+            display: block;
+            font-size: 0.76rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .arch-node span {
+            font-size: 0.64rem;
+            color: #ccc;
+        }
+
+        /* 3 Pillars */
+        .poster-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .pillar-item {
+            border-left: 3px solid #111;
+            padding: 10px 16px;
+            background: #f8f8f8;
+        }
+        .pillar-item h3 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .pillar-item p {
+            font-size: 0.76rem;
+            color: #555;
+            line-height: 1.45;
+        }
+
+        /* Metrics Strip */
+        .poster-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid rgba(0,0,0,0.12);
+            border-bottom: 1px solid rgba(0,0,0,0.12);
+            padding: 16px 0;
+            text-align: center;
+        }
+        .metric-col strong {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .metric-col span {
+            font-size: 0.62rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        /* Poster Footer with identical contacts & QR */
+        .poster-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 8px;
+        }
+        .poster-contact h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .poster-contact .role {
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 3.5px;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .poster-contact p {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            color: #111;
+            margin-bottom: 3px;
+        }
+        .poster-qr-box {
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.12);
+            padding: 8px;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .poster-qr-box img {
+            width: 108px;
+            height: 108px;
+            display: block;
+        }
+        .poster-qr-box span {
+            display: block;
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            color: #555;
+        }
+
+        .rollup-base {
+            width: 590px;
+            height: 34px;
+            background: linear-gradient(180deg, #dcdcdc 0%, #999999 45%, #555555 100%);
+            border-radius: 4px 4px 10px 10px;
+            box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .rollup-feet {
+            width: 630px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+        }
+        .rollup-foot {
+            width: 44px;
+            height: 10px;
+            background: #333;
+            border-radius: 0 0 6px 6px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav-bar">
+        <a href="index.html" class="top-nav-brand">AeroDynamics // Attestation #2</a>
+        <div class="top-nav-links">
+            <a href="index.html">1-2. Website</a>
+            <a href="presentation.html">3. Pitch Deck</a>
+            <a href="card.html">4a. Business Card</a>
+            <a href="poster.html" class="active">4b. Roll-Up Poster</a>
+            <a href="conference-travel.html">5-6. Conference &amp; Travel</a>
+            <a href="client-crm.html">7-8. Client &amp; Follow-Ups</a>
+            <a href="proposal-architecture.html">9. Proposal &amp; Arch</a>
+            <a href="tasks.html">10. Tasks Board</a>
+        </div>
+    </nav>
+
+    <div class="rollup-wrapper">
+        <div class="rollup-top-clamp"></div>
+        <div class="poster-canvas">
+            <div class="poster-inner">
+                <!-- Header -->
+                <div class="poster-top">
+                    <img src="logo.png" alt="AeroDynamics Logo" class="poster-logo">
+                    <div class="booth-badge">
+                        <span>XPONENTIAL EUROPE 2027</span>
+                        <strong>HALL 4 • BOOTH B4-22</strong>
+                        <span>DÜSSELDORF • MAR 16–18</span>
+                    </div>
+                </div>
+
+                <!-- Hero -->
+                <div class="poster-hero">
+                    <h1>AUTONOMOUS UAV NAVIGATION &amp; SWARM TELEMETRY</h1>
+                    <div class="poster-Divider poster-divider"></div>
+                    <div class="poster-slogan">Advantage in the sky. Safety on the ground.</div>
+                    <p class="poster-lead">
+                        Resilient onboard AI autonomy for offshore wind farms, high-voltage infrastructure, and maritime operations where GPS and compass signals fail.
+                    </p>
+                </div>
+
+                <!-- Architecture Block -->
+                <div class="poster-arch-box">
+                    <div class="poster-arch-title">END-TO-END DETERMINISTIC AUTONOMY STACK</div>
+                    <div class="arch-nodes">
+                        <div class="arch-node">
+                            <strong>AeroNav VIO</strong>
+                            <span>90Hz Stereo + LiDAR SLAM on Jetson Orin</span>
+                        </div>
+                        <div class="arch-node">
+                            <strong>SwarmLink</strong>
+                            <span>&lt;12ms P2P Mesh for 16 UAVs</span>
+                        </div>
+                        <div class="arch-node">
+                            <strong>GroundGuard</strong>
+                            <span>3D Twin GCS &amp; Vessel Deck Landing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Value Pillars -->
+                <div class="poster-pillars">
+                    <div class="pillar-item">
+                        <h3>01 // GNSS-Denied &amp; High-EMI Resilience</h3>
+                        <p>Zero magnetometer dependency. Centimeter-accurate flight within 1.5m of rotating steel wind turbine blades and high-voltage substations.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <h3>02 // 4x Faster Swarm Inspection</h3>
+                        <p>One operator deploys 4–16 synchronized drones with automated collision avoidance and real-time optical/thermal defect classification.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <h3>03 // SIL-3 Ground &amp; Vessel Safety</h3>
+                        <p>Hardware-enforced dynamic geofencing and automated precision recovery onto moving offshore service vessels in Beaufort 6 winds.</p>
+                    </div>
+                </div>
+
+                <!-- Metrics -->
+                <div class="poster-metrics">
+                    <div class="metric-col">
+                        <strong>0.8%</strong>
+                        <span>Position Drift</span>
+                    </div>
+                    <div class="metric-col">
+                        <strong>&lt;12 ms</strong>
+                        <span>Mesh Latency</span>
+                    </div>
+                    <div class="metric-col">
+                        <strong>75%</strong>
+                        <span>Inspection Cost Cut</span>
+                    </div>
+                </div>
+
+                <!-- Footer (Identical Contacts) -->
+                <div class="poster-footer">
+                    <div class="poster-contact">
+                        <h4>MAKSYM DUDARCHUK</h4>
+                        <div class="role">HEAD OF SALES • AERODYNAMICS</div>
+                        <p>+380 98 983 1308</p>
+                        <p>aerodynamics.com</p>
+                        <p>dudarchuk.maksym@aerodynamics.com</p>
+                    </div>
+                    <div class="poster-qr-box">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Maksym%20Dudarchuk%0AHEAD%20OF%20SALES%20-%20AeroDynamics%0A%2B380%2098%20983%201308%0Ahttps%3A%2F%2Faerodynamics.com%0Adudarchuk.maksym%40aerodynamics.com" alt="QR Code">
+                        <span>SCAN FOR DEMO &amp; DECK</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="rollup-base"></div>
+        <div class="rollup-feet">
+            <div class="rollup-foot"></div>
+            <div class="rollup-foot"></div>
+        </div>
+    </div>
+</body>
+</html>

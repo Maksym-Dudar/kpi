@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroDynamics — Autonomous UAV Navigation &amp; Swarm Telemetry</title>
+    <meta name="description" content="AeroDynamics develops resilient GNSS-denied AI navigation, autopilot, and swarm telemetry software for unmanned aerial vehicles. Advantage in the sky. Safety on the ground.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-dark: #111111;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --text-muted: #777777;
+            --border-light: rgba(0, 0, 0, 0.12);
+            --border-dark: rgba(255, 255, 255, 0.14);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-top: 52px;
+        }
+        /* Unified Attestation Top Bar */
+        .top-nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(17, 17, 17, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-dark);
+        }
+        .top-nav-brand {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .top-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .top-nav-links a:hover, .top-nav-links a.active {
+            color: #111;
+            background: #fff;
+            font-weight: 600;
+        }
+
+        /* Site Header */
+        header.site-header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 20px 6vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 52px;
+            z-index: 900;
+        }
+        .brand-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        .brand-logo-wrap img {
+            height: 44px;
+            width: auto;
+        }
+        .brand-logo-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        .site-subnav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .site-subnav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .site-subnav a:hover {
+            color: #000;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: #111111;
+            color: #ffffff !important;
+            padding: 12px 24px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid #111111;
+            border-radius: 4px;
+            transition: all 0.25s;
+        }
+        .btn-primary:hover {
+            background: #ffffff;
+            color: #111111 !important;
+        }
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: #111111;
+            padding: 12px 24px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid #111111;
+            border-radius: 4px;
+            transition: all 0.25s;
+        }
+        .btn-outline:hover {
+            background: #111111;
+            color: #ffffff;
+        }
+
+        /* Framed Card Surface (matches business card aesthetic) */
+        .framed-section {
+            max-width: 1240px;
+            margin: 36px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.07), 0 10px 20px rgba(0, 0, 0, 0.04);
+            position: relative;
+            padding: 64px 64px;
+            overflow: hidden;
+        }
+        .framed-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .framed-section::after {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1px solid var(--border-light);
+            pointer-events: none;
+        }
+        .section-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero Section */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .hero-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            line-height: 1.18;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .divider-bar {
+            width: 64px;
+            height: 2px;
+            background: #111111;
+            margin: 24px 0;
+        }
+        .hero-slogan {
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .hero-lead {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 620px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .hero-visual-box {
+            border: 1px solid var(--border-light);
+            padding: 36px;
+            border-radius: 6px;
+            background: linear-gradient(145deg, #ffffff 0%, #f7f7f7 100%);
+            text-align: center;
+        }
+        .hero-visual-box img.hero-logo {
+            width: 190px;
+            height: auto;
+            margin-bottom: 24px;
+        }
+        .telemetry-badge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            text-align: left;
+            margin-top: 16px;
+        }
+        .telemetry-stat {
+            border: 1px solid var(--border-light);
+            background: #fff;
+            padding: 12px 14px;
+            border-radius: 4px;
+        }
+        .telemetry-stat .stat-val {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #111;
+        }
+        .telemetry-stat .stat-lbl {
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+
+        /* Stage 1: Company Passport Grid (Name, Goal, Domain, Setup, Location, Budget) */
+        .passport-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .passport-card {
+            border: 1px solid var(--border-light);
+            padding: 28px;
+            border-radius: 6px;
+            background: #fafafa;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .passport-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            background: #fff;
+        }
+        .passport-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .passport-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .passport-card p, .passport-card ul {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .passport-card ul {
+            padding-left: 16px;
+            margin-top: 8px;
+        }
+        .passport-card li {
+            margin-bottom: 5px;
+        }
+
+        /* Products / Solutions */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .product-box {
+            border: 1px solid #111;
+            padding: 32px 28px;
+            border-radius: 6px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-code {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #fff;
+            background: #111;
+            display: inline-block;
+            padding: 4px 10px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+        .product-box h3 {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .product-box p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        .spec-list {
+            border-top: 1px solid var(--border-light);
+            padding-top: 14px;
+            list-style: none;
+            font-size: 0.78rem;
+            color: #222;
+        }
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.08);
+        }
+
+        /* Team & Budget Breakdown Table */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+        }
+        table.clean-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+        table.clean-table th, table.clean-table td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        table.clean-table th {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #555;
+            background: #f9f9f9;
+        }
+
+        /* Conference Banner Strip */
+        .conf-banner {
+            background: #111111;
+            color: #ffffff;
+            padding: 36px 44px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+        .conf-banner h3 {
+            font-size: 1.2rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .conf-banner p {
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+        .btn-light {
+            background: #ffffff;
+            color: #111111;
+            padding: 12px 22px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        /* Contact & Business Card Consistency Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .contact-card-preview {
+            border: 1px solid var(--border-light);
+            padding: 36px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        .contact-details-list p {
+            font-size: 0.92rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .contact-details-list .person-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .contact-details-list .person-role {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        footer.site-footer {
+            text-align: center;
+            padding: 36px 20px 60px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid, .passport-grid, .products-grid, .two-col-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .framed-section {
+                padding: 36px 24px;
+                margin: 20px 12px;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .site-subnav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Unified Navigation across all 10 Stages of Attestation #2 -->
+    <nav class="top-nav-bar">
+        <a href="index.html" class="top-nav-brand">AeroDynamics // Attestation #2</a>
+        <div class="top-nav-links">
+            <a href="index.html" class="active">1-2. Website</a>
+            <a href="presentation.html">3. Pitch Deck</a>
+            <a href="card.html">4a. Business Card</a>
+            <a href="poster.html">4b. Roll-Up Poster</a>
+            <a href="conference-travel.html">5-6. Conference &amp; Travel</a>
+            <a href="client-crm.html">7-8. Client &amp; Follow-Ups</a>
+            <a href="proposal-architecture.html">9. Proposal &amp; Arch</a>
+            <a href="tasks.html">10. Tasks Board</a>
+        </div>
+    </nav>
+
+    <!-- Official Company Website Header -->
+    <header class="site-header">
+        <a href="#top" class="brand-logo-wrap">
+            <img src="logo.png" alt="AeroDynamics Logo">
+            <span class="brand-logo-text">AeroDynamics</span>
+        </a>
+        <nav class="site-subnav">
+            <a href="#company-profile">Company Profile</a>
+            <a href="#solutions">Autonomy Stack</a>
+            <a href="#setup-budget">Setup &amp; Budget</a>
+            <a href="#conference-2027">XPONENTIAL 2027</a>
+            <a href="#contact" class="btn-primary">Contact Sales</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="framed-section" id="top">
+        <div class="section-content hero-grid">
+            <div>
+                <span class="eyebrow">Autonomous Aerial Intelligence &amp; Swarm Systems</span>
+                <h1 class="hero-title">Resilient Autonomy for Industrial &amp; Offshore UAV Fleets</h1>
+                <div class="divider-bar"></div>
+                <p class="hero-slogan">Advantage in the sky. Safety on the ground.</p>
+                <p class="hero-lead">
+                    AeroDynamics builds onboard Visual-Inertial Odometry (VIO), GNSS-denied autopilot software, and ultra-low-latency mesh telemetry for autonomous UAV inspection and critical infrastructure security.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary">Schedule Technical Demo</a>
+                    <a href="presentation.html" class="btn-outline">View Company Deck</a>
+                </div>
+            </div>
+            <div class="hero-visual-box">
+                <img src="logo.png" alt="AeroDynamics Crest" class="hero-logo">
+                <p style="font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: #555; font-weight: 600;">
+                    Live Edge Flight Telemetry Benchmark
+                </p>
+                <div class="telemetry-badge-grid">
+                    <div class="telemetry-stat">
+                        <div class="stat-val">&lt; 12 ms</div>
+                        <div class="stat-lbl">Swarm Mesh Latency</div>
+                    </div>
+                    <div class="telemetry-stat">
+                        <div class="stat-val">0.8%</div>
+                        <div class="stat-lbl">VIO Drift (GNSS-Denied)</div>
+                    </div>
+                    <div class="telemetry-stat">
+                        <div class="stat-val">16 UAVs</div>
+                        <div class="stat-lbl">Per Single Operator</div>
+                    </div>
+                    <div class="telemetry-stat">
+                        <div class="stat-val">SIL-3</div>
+                        <div class="stat-lbl">Ground Safety Guard</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAGE 1: COMPANY PROFILE (Name, Goal, Domain, Setup, Location, Budget) -->
+    <section class="framed-section" id="company-profile">
+        <div class="section-content">
+            <span class="eyebrow">Stage 01 // Corporate Identity &amp; Foundation</span>
+            <h2 class="section-title">Company Profile &amp; Strategic Setup</h2>
+            <p class="section-subtitle">
+                Complete executive summary of AeroDynamics: mission, technological domain, organizational structure, dual-hub location, and operational budget.
+            </p>
+
+            <div class="passport-grid">
+                <div class="passport-card">
+                    <span class="passport-tag">01 // Company Name &amp; Brand</span>
+                    <h3>AeroDynamics</h3>
+                    <p><strong>Motto:</strong> <em>“Advantage in the sky. Safety on the ground.”</em></p>
+                    <p style="margin-top: 10px;">
+                        A B2B deep-tech software and embedded systems company specializing in deterministic flight autonomy for multi-rotor and VTOL unmanned aircraft.
+                    </p>
+                </div>
+
+                <div class="passport-card">
+                    <span class="passport-tag">02 // Strategic Goal</span>
+                    <h3>Mission &amp; Objective</h3>
+                    <p>
+                        Eliminate human pilot bottleneck and GPS-vulnerability in hazardous industrial environments (offshore wind farms, high-voltage grids, maritime search) by enabling 100% autonomous swarm flights with zero ground-incident tolerance.
+                    </p>
+                </div>
+
+                <div class="passport-card">
+                    <span class="passport-tag">03 // Domain &amp; Industry</span>
+                    <h3>UAV Software &amp; Autonomy</h3>
+                    <ul>
+                        <li>Edge AI &amp; Visual-Inertial Odometry (VIO)</li>
+                        <li>PX4 / ROS 2 Deterministic Autopilot</li>
+                        <li>Multi-UAV Swarm Coordination Mesh</li>
+                        <li>Automated Offshore &amp; Energy Inspection</li>
+                    </ul>
+                </div>
+
+                <div class="passport-card">
+                    <span class="passport-tag">04 // Setup &amp; Structure</span>
+                    <h3>22 Specialists (4 Units)</h3>
+                    <ul>
+                        <li><strong>Executive &amp; Product (3):</strong> CEO, CTO, Product Architect</li>
+                        <li><strong>Autonomy R&amp;D (12):</strong> CV/VIO, Embedded C++, Swarm &amp; GCS Engineers</li>
+                        <li><strong>Flight Ops &amp; QA (4):</strong> Hardware-in-the-Loop &amp; Field Test Pilots</li>
+                        <li><strong>Sales &amp; Partnerships (3):</strong> Led by <em>Maksym Dudarchuk, Head of Sales</em></li>
+                    </ul>
+                </div>
+
+                <div class="passport-card">
+                    <span class="passport-tag">05 // Dual-Hub Location</span>
+                    <h3>Kyiv &amp; Tallinn</h3>
+                    <ul>
+                        <li><strong>R&amp;D &amp; Flight Testing Center:</strong> Kyiv, Ukraine (Unit.City Innovation Park + 40-ha Flight Polygon)</li>
+                        <li><strong>EU Commercial &amp; Sales HQ:</strong> Tallinn, Estonia (Ülemiste City, EASA Regulatory Compliance Hub)</li>
+                    </ul>
+                </div>
+
+                <div class="passport-card">
+                    <span class="passport-tag">06 // Annual Budget (2026–2027)</span>
+                    <h3>$1,450,000 USD</h3>
+                    <ul>
+                        <li><strong>R&amp;D &amp; Engineering Payroll (58%):</strong> $841,000</li>
+                        <li><strong>Hardware Lab &amp; Flight Polygon (18%):</strong> $261,000</li>
+                        <li><strong>B2B Sales &amp; 2027 Conferences (14%):</strong> $203,000</li>
+                        <li><strong>Cloud, EASA Certification &amp; Ops (10%):</strong> $145,000</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS & PRODUCT ARCHITECTURE -->
+    <section class="framed-section" id="solutions">
+        <div class="section-content">
+            <span class="eyebrow">Core Product Suite</span>
+            <h2 class="section-title">The AeroDynamics Autonomy Stack</h2>
+            <p class="section-subtitle">
+                Modular onboard and ground control software designed to retrofit commercial UAV platforms (DJI Enterprise, Freefly Astro, custom PX4 airframes) in under 48 hours.
+            </p>
+
+            <div class="products-grid">
+                <div class="product-box">
+                    <div>
+                        <span class="product-code">Module 01 // Edge AI</span>
+                        <h3>AeroNav VIO</h3>
+                        <p>
+                            Onboard visual-inertial navigation engine running on NVIDIA Jetson Orin NX. Maintains centimeter-level positioning near massive steel structures and inside high-EMI zones without GPS or magnetometer reliance.
+                        </p>
+                    </div>
+                    <ul class="spec-list">
+                        <li><span>Compute Platform</span><strong>Jetson Orin NX 16GB</strong></li>
+                        <li><span>Loop Closure Rate</span><strong>90 Hz Stereo + LiDAR</strong></li>
+                        <li><span>Hover Precision</span><strong>±4 cm in 18 m/s wind</strong></li>
+                    </ul>
+                </div>
+
+                <div class="product-box">
+                    <div>
+                        <span class="product-code">Module 02 // Networking</span>
+                        <h3>SwarmLink Mesh</h3>
+                        <p>
+                            Decentralized peer-to-peer tactical mesh protocol enabling up to 16 UAVs to share 3D occupancy maps, avoid collisions dynamically, and partition inspection targets autonomously.
+                        </p>
+                    </div>
+                    <ul class="spec-list">
+                        <li><span>Protocol</span><strong>MAVLink2 / DDS over COFDM</strong></li>
+                        <li><span>End-to-End Latency</span><strong>&lt; 12 ms P99</strong></li>
+                        <li><span>Encryption</span><strong>AES-256-GCM Hardware</strong></li>
+                    </ul>
+                </div>
+
+                <div class="product-box">
+                    <div>
+                        <span class="product-code">Module 03 // Ground Control</span>
+                        <h3>GroundGuard GCS</h3>
+                        <p>
+                            WebRTC &amp; 3D digital-twin Ground Control Station with automated return-to-vessel landing, real-time thermal/optical defect detection, and SIL-3 geofence enforcement.
+                        </p>
+                    </div>
+                    <ul class="spec-list">
+                        <li><span>Deployment</span><strong>Rugged Vessel Server + Cloud</strong></li>
+                        <li><span>Moving Deck Landing</span><strong>Optical AprilTag + UWB</strong></li>
+                        <li><span>Defect Reporting</span><strong>ISO-compliant Automated PDF/API</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Conference Callout (Links directly to Stage 5-6) -->
+            <div class="conf-banner" id="conference-2027">
+                <div>
+                    <span style="font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: #aaa;">Upcoming Live Exhibition // Stage 05</span>
+                    <h3>Meet AeroDynamics at XPONENTIAL Europe 2027</h3>
+                    <p>March 16–18, 2027 • Messe Düsseldorf, Germany • Hall 4, Booth #B4-22 • Official Site: <a href="https://www.xponential-europe.com" target="_blank" rel="noopener" style="color:#fff; text-decoration:underline;">xponential-europe.com</a></p>
+                </div>
+                <a href="conference-travel.html" class="btn-light">View Exhibitor Pass &amp; Trip</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED SETUP & FINANCIAL STRUCTURE -->
+    <section class="framed-section" id="setup-budget">
+        <div class="section-content">
+            <span class="eyebrow">Organizational &amp; Financial Transparency</span>
+            <h2 class="section-title">Team Structure &amp; Budget Allocation</h2>
+            <p class="section-subtitle">
+                Engineered for capital efficiency: high-seniority engineering in Kyiv paired with direct enterprise sales presence across the European Union.
+            </p>
+
+            <div class="two-col-grid">
+                <div>
+                    <h3 style="font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;">Departmental Setup (22 FTE)</h3>
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>Department / Role</th>
+                                <th>Headcount</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Leadership</strong> (CEO, CTO, Chief Architect)</td>
+                                <td>3 FTE</td>
+                                <td>Kyiv / Tallinn</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Perception &amp; VIO Team</strong> (C++20 / CUDA / SLAM)</td>
+                                <td>5 FTE</td>
+                                <td>Kyiv R&amp;D</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flight Control &amp; Swarm Mesh</strong> (ROS 2 / PX4)</td>
+                                <td>4 FTE</td>
+                                <td>Kyiv R&amp;D</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ground Control &amp; Cloud Telemetry</strong> (React / FastAPI)</td>
+                                <td>3 FTE</td>
+                                <td>Kyiv R&amp;D</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flight Ops, HIL Simulation &amp; Safety QA</strong></td>
+                                <td>4 FTE</td>
+                                <td>Kyiv Polygon</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enterprise Sales &amp; Accounts</strong> (Head of Sales + 2 BDRs)</td>
+                                <td>3 FTE</td>
+                                <td>Tallinn / EU</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;">FY 2026/2027 Budget ($1.45M Total)</h3>
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>Budget Category</th>
+                                <th>Allocation</th>
+                                <th>Share</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>R&amp;D Engineering &amp; Product Payroll</td>
+                                <td>$841,000</td>
+                                <td>58%</td>
+                            </tr>
+                            <tr>
+                                <td>UAV Airframes, Jetson Hardware &amp; Flight Lab</td>
+                                <td>$261,000</td>
+                                <td>18%</td>
+                            </tr>
+                            <tr>
+                                <td>B2B Sales, Travel &amp; Exhibitions (incl. XPONENTIAL '27)</td>
+                                <td>$203,000</td>
+                                <td>14%</td>
+                            </tr>
+                            <tr>
+                                <td>Cloud Infrastructure, EASA SORA &amp; Legal Ops</td>
+                                <td>$145,000</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Approved Annual Budget</strong></td>
+                                <td><strong>$1,450,000</strong></td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION (Identical across Website, Pitch Deck, Poster, and Business Card) -->
+    <section class="framed-section" id="contact">
+        <div class="section-content contact-grid">
+            <div>
+                <span class="eyebrow">Direct Enterprise Inquiries</span>
+                <h2 class="section-title">Connect With Sales Leadership</h2>
+                <div class="divider-bar"></div>
+                <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 24px;">
+                    Ready to deploy GNSS-denied autonomous UAV swarms for offshore, energy, or defense operations? Contact our Head of Sales directly or scan the vCard QR code to book an architecture briefing.
+                </p>
+                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                    <a href="card.html" class="btn-primary">Open 3D Business Card</a>
+                    <a href="poster.html" class="btn-outline">View Conference Poster</a>
+                    <a href="proposal-architecture.html" class="btn-outline">View Sample Proposal</a>
+                </div>
+            </div>
+
+            <div class="contact-card-preview">
+                <div class="contact-details-list">
+                    <div class="person-name">MAKSYM DUDARCHUK</div>
+                    <div class="person-role">HEAD OF SALES • AERODYNAMICS</div>
+                    <div style="width: 45px; height: 2px; background: #111; margin-bottom: 16px;"></div>
+                    <p><strong>Phone:</strong> +380 98 983 1308</p>
+                    <p><strong>Email:</strong> dudarchuk.maksym@aerodynamics.com</p>
+                    <p><strong>Web:</strong> aerodynamics.com</p>
+                    <p style="font-size: 0.78rem; color: #666; margin-top: 10px;">
+                        <em>“Advantage in the sky. Safety on the ground.”</em>
+                    </p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=Maksym%20Dudarchuk%0AHEAD%20OF%20SALES%20-%20AeroDynamics%0A%2B380%2098%20983%201308%0Ahttps%3A%2F%2Faerodynamics.com%0Adudarchuk.maksym%40aerodynamics.com" alt="Contact QR Code" style="width: 130px; height: 130px; border: 1px solid rgba(0,0,0,0.12); padding: 8px; border-radius: 6px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        &copy; 2026–2027 AeroDynamics LLC • Kyiv &amp; Tallinn • Advantage in the sky. Safety on the ground.
+    </footer>
+</body>
+</html>
